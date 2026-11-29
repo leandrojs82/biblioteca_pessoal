@@ -78,6 +78,31 @@ INSERT INTO staging.mapeamento_autores (
     revisado,
     observacao
 )
+
+SELECT DISTINCT
+    v.autor_original,
+    v.autor_original,
+    FALSE,
+    'Mapeamento inicial'
+
+FROM staging.vw_livros_tratados v
+
+WHERE v.autor_original IS NOT NULL
+
+AND NOT EXISTS (
+
+    SELECT 1
+    FROM staging.mapeamento_autores m
+    WHERE m.autor_original = v.autor_original
+
+)
+
+ON CONFLICT (
+    autor_original,
+    autor_normalizado
+)
+DO NOTHING;
+
 SELECT DISTINCT
     autor_original,
     autor_original,
