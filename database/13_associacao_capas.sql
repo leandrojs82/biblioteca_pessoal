@@ -1,0 +1,45 @@
+-- =====================================================
+-- PROJETO: Biblioteca Pessoal
+-- ARQUIVO: 13_associacao_capas.sql
+-- ETAPA: 3.7.6 - Associacao das capas
+-- VERSAO: 1.0
+-- =====================================================
+--
+-- OBJETIVO:
+-- Associar as capas migradas para o Supabase Storage
+-- aos respectivos registros da tabela public.acervo.
+--
+-- PRE-REQUISITOS:
+-- 1. Migracao ETL concluida.
+-- 2. Bucket privado "capas" configurado.
+-- 3. Politicas RLS configuradas.
+-- 4. Arquivos enviados e validados por SHA-256.
+-- 5. Mapeamento dos identificadores concluido.
+--
+-- CARACTERISTICAS:
+-- - Processamento transacional.
+-- - Idempotencia.
+-- - Validacao de conflitos.
+-- - Preservacao das capas externas.
+-- - Atualizacao apenas dos registros pendentes.
+-- - Preservacao dos dados originais no staging.
+--
+-- ESCOPO:
+-- Script especifico para o lote de migracao
+-- de 150 livros, com 2 capas armazenadas no Storage.
+--
+-- RESULTADO ESPERADO:
+-- 150 livros.
+-- 148 capas externas.
+-- 2 capas associadas ao Storage.
+-- 0 capas pendentes.
+--
+-- REEXECUCAO:
+-- No estado finalizado, nenhuma linha deve ser
+-- atualizada.
+--
+-- SEGURANCA:
+-- Nao utiliza credenciais, UUIDs fixos ou chaves
+-- administrativas.
+--
+-- =====================================================
