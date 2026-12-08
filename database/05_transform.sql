@@ -16,11 +16,7 @@ SELECT pg_input_is_valid(
 BEGIN;
 
 CREATE OR REPLACE VIEW staging.vw_livros_tratados
-WHERE status_importacao IN (
-    'PENDENTE',
-    'VALIDADO',
-    'PROCESSADO'
-)
+WITH (security_invoker = true)
 AS
 
 WITH dados AS (
@@ -72,10 +68,11 @@ WITH dados AS (
 
     FROM staging.livros_importacao
 
-    WHERE status_importacao IN (
-        'PENDENTE',
-        'VALIDADO'
-    )
+WHERE status_importacao IN (
+    'PENDENTE',
+    'VALIDADO',
+    'PROCESSADO'
+)
 )
 
 SELECT
